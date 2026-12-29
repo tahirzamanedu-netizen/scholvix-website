@@ -1,20 +1,22 @@
 import type { Metadata, Viewport } from 'next';
-import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import { siteConfig } from '@/config';
 import { alsoIncludedServices, mainServices, siteImages } from '@/data/content';
 import './globals.css';
 
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  weight: ['600', '700'],
+const fraunces = localFont({
+  src: './fonts/fraunces-latin.woff2',
+  weight: '600 700',
+  style: 'normal',
   display: 'swap',
   variable: '--font-fraunces',
   preload: true,
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const plusJakartaSans = localFont({
+  src: './fonts/plus-jakarta-sans-latin.woff2',
+  weight: '400 700',
+  style: 'normal',
   display: 'swap',
   variable: '--font-jakarta',
   preload: true,

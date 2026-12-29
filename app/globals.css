@@ -88,8 +88,18 @@
 /* Subtle passport security-paper dot texture for the navy hero surface */
 .passport-surface {
   background-color: var(--color-navy);
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+::selection {
+  background-color: rgba(31, 78, 140, 0.18);
+  color: var(--color-navy);
+}
+
+.dark-surface ::selection {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: var(--color-white);
 }
 
 .dark-surface a:focus-visible,

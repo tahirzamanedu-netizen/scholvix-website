@@ -162,9 +162,13 @@ export default function ContactForm() {
   }
 
   return (
-    <div className="flex h-full flex-col justify-between rounded-[12px] border border-[#0B1F3A]/15 bg-[var(--color-white)] p-6 shadow-[0_6px_28px_-12px_rgba(11,31,58,0.10)] sm:p-8 lg:p-10">
+    <div className="flex h-full flex-col justify-between rounded-[12px] border border-[#0B1F3A]/14 bg-[var(--color-white)] p-6 shadow-[0_12px_36px_-16px_rgba(11,31,58,0.12)] sm:p-8 lg:p-10">
       <div>
         <div className="border-b border-[#0B1F3A]/10 pb-5">
+          <div
+            aria-hidden="true"
+            className="mb-3 h-0.5 w-10 bg-[var(--color-passport-blue)]"
+          />
           <h3 className="text-2xl font-bold text-[var(--color-navy)] sm:text-[26px]">
             Book a free consultation
           </h3>
