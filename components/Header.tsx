@@ -5,16 +5,17 @@ import { getWhatsAppUrl, siteConfig } from '@/config';
 import { navLinks } from '@/data/content';
 import { CloseIcon, MenuIcon, WhatsAppIcon } from '@/components/Icons';
 
-export default function Header() {
+export default function Header({ isSubpage = false }: { isSubpage?: boolean }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const whatsappUrl = getWhatsAppUrl();
+  const resolveHref = (href: string) => (isSubpage && href.startsWith('#') ? `/${href}` : href);
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#0B1F3A]/12 bg-[var(--color-white)]/95 backdrop-blur-sm">
       <div className="mx-auto flex h-[76px] max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6 lg:gap-8">
         {/* Zone 1: Single-line Brand Wordmark with crisp passport monogram */}
         <a
-          href="#top"
+          href={isSubpage ? '/' : '#top'}
           className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-[var(--color-navy)] transition-colors duration-150 hover:text-[var(--color-passport-blue)]"
         >
           <svg
@@ -54,7 +55,7 @@ export default function Header() {
           {navLinks.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={resolveHref(link.href)}
               className="shrink-0 whitespace-nowrap text-[15px] font-semibold text-[#0B1F3A]/85 underline-offset-8 transition-colors duration-150 hover:text-[var(--color-passport-blue)] hover:underline"
             >
               {link.label}
@@ -98,7 +99,7 @@ export default function Header() {
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
-                  href={link.href}
+                  href={resolveHref(link.href)}
                   onClick={() => setMobileMenuOpen(false)}
                   className="flex min-h-[48px] items-center rounded-[8px] px-3 text-base font-semibold text-[var(--color-navy)] transition-colors duration-150 hover:bg-[var(--color-mist)] hover:text-[var(--color-passport-blue)]"
                 >

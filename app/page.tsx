@@ -1,4 +1,5 @@
 import ContactForm from '@/components/ContactForm';
+import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import {
   ArrowRightIcon,
@@ -7,6 +8,7 @@ import {
   MapPinIcon,
   ServiceIcon,
   ShieldCheckIcon,
+  TrustIcon,
   WhatsAppIcon,
 } from '@/components/Icons';
 import { getWhatsAppUrl, siteConfig } from '@/config';
@@ -18,14 +20,34 @@ import {
   processSteps,
   siteImages,
   testimonials,
+  trustSection,
 } from '@/data/content';
+
+const faqPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
 
 export default function HomePage() {
   const whatsappUrl = getWhatsAppUrl();
-  const currentYear = 2026;
 
   return (
     <div id="top" className="min-h-screen bg-[var(--color-white)] text-[var(--color-navy)]">
+      {/* FAQPage structured data generated directly from data/content.ts */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqPageSchema),
+        }}
+      />
       {/* Skip link for keyboard accessibility */}
       <a
         href="#main-content"
@@ -115,7 +137,7 @@ export default function HomePage() {
               <div className="px-2 py-3 lg:col-span-5">
                 <div
                   role="img"
-                  aria-label="Boarding pass graphic showing route from Islamabad (ISB) to your university with Profile review, Admission, and Visa appointment checked off and an Approved stamp"
+                  aria-label="Boarding pass graphic showing route from Islamabad (ISB) to your university with Profile review, Admission, and Visa appointment checked off and a Ready to Apply stamp"
                   className="rotate-2 overflow-hidden rounded-[12px] border border-white/20 bg-[var(--color-white)] text-[var(--color-navy)] shadow-[0_28px_56px_-16px_rgba(0,0,0,0.55)]"
                 >
                   {/* Boarding pass header bar */}
@@ -243,7 +265,7 @@ export default function HomePage() {
                     />
                   </div>
 
-                  {/* Tear-off stub with barcode + tilted orange APPROVED visa stamp */}
+                  {/* Tear-off stub with barcode + tilted orange READY TO APPLY stamp */}
                   <div className="flex items-center justify-between gap-4 bg-[var(--color-mist)]/80 px-5 py-4 sm:px-6">
                     <div>
                       <svg
@@ -280,8 +302,8 @@ export default function HomePage() {
 
                     <svg
                       viewBox="0 0 96 96"
-                      width="84"
-                      height="84"
+                      width="86"
+                      height="86"
                       fill="none"
                       aria-hidden="true"
                       className="shrink-0 -rotate-12 text-[var(--color-stamp-orange)]"
@@ -295,11 +317,13 @@ export default function HomePage() {
                         strokeWidth="1.5"
                         strokeDasharray="4 3"
                       />
+                      <circle cx="48" cy="24" r="2" fill="currentColor" />
+                      <circle cx="48" cy="72" r="2" fill="currentColor" />
                       <rect
-                        x="10"
-                        y="37"
-                        width="76"
-                        height="22"
+                        x="6"
+                        y="35"
+                        width="84"
+                        height="26"
                         rx="3"
                         fill="#FFFFFF"
                         stroke="currentColor"
@@ -307,39 +331,27 @@ export default function HomePage() {
                       />
                       <text
                         x="48"
-                        y="52"
+                        y="46.5"
                         textAnchor="middle"
                         fill="currentColor"
-                        fontSize="11.5"
+                        fontSize="9.5"
                         fontWeight="800"
-                        letterSpacing="1.2"
+                        letterSpacing="1.1"
                         fontFamily="ui-sans-serif, system-ui, sans-serif"
                       >
-                        APPROVED
+                        READY TO
                       </text>
                       <text
                         x="48"
-                        y="29"
+                        y="57.5"
                         textAnchor="middle"
                         fill="currentColor"
-                        fontSize="7"
-                        fontWeight="700"
-                        letterSpacing="1.5"
+                        fontSize="9.5"
+                        fontWeight="800"
+                        letterSpacing="1.3"
                         fontFamily="ui-sans-serif, system-ui, sans-serif"
                       >
-                        STUDENT VISA
-                      </text>
-                      <text
-                        x="48"
-                        y="73"
-                        textAnchor="middle"
-                        fill="currentColor"
-                        fontSize="7"
-                        fontWeight="700"
-                        letterSpacing="1.5"
-                        fontFamily="ui-sans-serif, system-ui, sans-serif"
-                      >
-                        ISLAMABAD
+                        APPLY
                       </text>
                     </svg>
                   </div>
@@ -349,31 +361,58 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Plain destinations strip directly under the hero */}
+        {/* Plain destinations summary strip directly under the hero */}
         <div className="border-b border-[#0B1F3A]/12 bg-[var(--color-mist)]">
-          <div className="mx-auto flex max-w-[1200px] flex-col gap-1.5 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <div className="flex items-center gap-2.5">
-              <svg
-                viewBox="0 0 24 24"
-                width="18"
-                height="18"
-                fill="none"
-                aria-hidden="true"
-                className="shrink-0 text-[var(--color-passport-blue)]"
-              >
-                <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.75" />
-                <ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" strokeWidth="1.5" />
-                <path d="M3.5 9.5h17M3.5 14.5h17" stroke="currentColor" strokeWidth="1.5" />
-              </svg>
-              <p className="text-[15px] font-semibold text-[var(--color-navy)]">
-                USA · UK · Germany · Canada · Australia · Europe
-              </p>
-            </div>
-            <p className="text-sm font-medium text-[#0B1F3A]/70">
-              Applicants welcome worldwide
+          <div className="mx-auto flex max-w-[1200px] items-start gap-2.5 px-4 py-4 sm:items-center sm:px-6">
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              aria-hidden="true"
+              className="mt-0.5 shrink-0 text-[var(--color-passport-blue)] sm:mt-0"
+            >
+              <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.75" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" strokeWidth="1.5" />
+              <path d="M3.5 9.5h17M3.5 14.5h17" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
+            <p className="text-[15px] font-semibold leading-snug text-[var(--color-navy)]">
+              Student visa: USA and 13 European countries · Visit visa: Schengen, USA, Australia,
+              Canada, New Zealand · Appointments: 13 countries
             </p>
           </div>
         </div>
+
+        {/* Why clients trust Scholvix — 4-item trust row directly below the hero */}
+        <section
+          aria-labelledby="trust-heading"
+          className="border-b border-[#0B1F3A]/10 bg-[var(--color-white)] py-10 lg:py-12"
+        >
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+            <h2
+              id="trust-heading"
+              className="font-heading text-xl font-bold text-[var(--color-navy)] sm:text-2xl lg:text-2xl"
+            >
+              {trustSection.heading}
+            </h2>
+
+            <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {trustSection.items.map((item) => (
+                <li
+                  key={item.id}
+                  className="flex items-start gap-3.5 rounded-[12px] border border-[#0B1F3A]/12 bg-[var(--color-mist)]/55 p-4"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-[#0B1F3A]/10 bg-[var(--color-white)] text-[var(--color-passport-blue)]">
+                    <TrustIcon name={item.icon} className="h-4 w-4" />
+                  </span>
+                  <p className="text-[15px] font-semibold leading-snug text-[var(--color-navy)]">
+                    {item.text}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         {/* 3. Services Section — WHITE — 3 Equal Columns + Cohesive 4-Column "Also included" Bar */}
         <section id="services" className="scroll-mt-20 bg-[var(--color-white)] py-14 lg:py-[88px]">
@@ -394,6 +433,9 @@ export default function HomePage() {
             <div className="mt-10 grid grid-cols-1 items-stretch gap-7 lg:grid-cols-3">
               {mainServices.map((service) => {
                 const isFeatured = Boolean(service.featured);
+                const serviceWhatsAppUrl = getWhatsAppUrl(
+                  siteConfig.whatsappServiceMessages[service.id]
+                );
                 return (
                   <article
                     key={service.id}
@@ -502,7 +544,7 @@ export default function HomePage() {
                     >
                       {isFeatured ? (
                         <a
-                          href={whatsappUrl}
+                          href={serviceWhatsAppUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[8px] bg-[var(--color-whatsapp-green)] px-5 py-3 text-[15px] font-semibold text-white transition-colors duration-150 hover:bg-[var(--color-whatsapp-green-hover)]"
@@ -511,13 +553,24 @@ export default function HomePage() {
                           <span>WhatsApp about slots</span>
                         </a>
                       ) : (
-                        <a
-                          href="#contact"
-                          className="inline-flex min-h-[48px] w-full items-center justify-between rounded-[8px] border border-[var(--color-passport-blue)]/35 bg-[var(--color-mist)]/45 px-4 py-2.5 text-[15px] font-semibold text-[var(--color-passport-blue)] transition-colors duration-150 hover:border-[var(--color-passport-blue)] hover:bg-[var(--color-passport-blue)] hover:text-white"
-                        >
-                          <span>{service.pricingLabel}</span>
-                          <ArrowRightIcon className="h-4 w-4 shrink-0" />
-                        </a>
+                        <div className="space-y-2.5">
+                          <a
+                            href={serviceWhatsAppUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[8px] bg-[var(--color-whatsapp-green)] px-5 py-3 text-[15px] font-semibold text-white transition-colors duration-150 hover:bg-[var(--color-whatsapp-green-hover)]"
+                          >
+                            <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                            <span>WhatsApp us</span>
+                          </a>
+                          <a
+                            href="#contact"
+                            className="inline-flex min-h-[48px] w-full items-center justify-between rounded-[8px] border border-[var(--color-passport-blue)]/35 bg-[var(--color-mist)]/45 px-4 py-2.5 text-[15px] font-semibold text-[var(--color-passport-blue)] transition-colors duration-150 hover:border-[var(--color-passport-blue)] hover:bg-[var(--color-passport-blue)] hover:text-white"
+                          >
+                            <span>{service.pricingLabel}</span>
+                            <ArrowRightIcon className="h-4 w-4 shrink-0" />
+                          </a>
+                        </div>
                       )}
                     </div>
                   </article>
@@ -945,91 +998,7 @@ export default function HomePage() {
       </main>
 
       {/* 9. Footer — Navy */}
-      <footer className="dark-surface passport-surface border-t border-white/10 text-white">
-        <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6">
-          <div className="flex flex-col gap-6 border-b border-white/15 pb-8 sm:flex-row sm:items-center sm:justify-between">
-            <a href="#top" className="inline-flex items-center gap-2.5 text-white">
-              <svg
-                viewBox="0 0 32 32"
-                width="30"
-                height="30"
-                fill="none"
-                aria-hidden="true"
-                className="shrink-0"
-              >
-                <rect width="32" height="32" rx="7" fill="#1F4E8C" />
-                <rect
-                  x="4"
-                  y="4"
-                  width="24"
-                  height="24"
-                  rx="4"
-                  stroke="#FFFFFF"
-                  strokeOpacity="0.24"
-                  strokeWidth="1"
-                />
-                <path
-                  d="M20.6 11.7c0-2.4-2-3.8-5-3.8-3 0-5.1 1.6-5.1 4.1 0 2.2 1.4 3.4 4.4 4.1l2 .4c1.7.3 2.3.9 2.3 1.9 0 1.2-1.2 2-3 2-1.9 0-3.2-.8-3.5-2.3H9.8c.4 3 2.7 4.8 6.4 4.8 3.6 0 6-1.8 6-4.7 0-2.3-1.4-3.7-4.5-4.3l-2-.4c-1.6-.3-2.3-.8-2.3-1.8 0-1 .9-1.8 2.3-1.8 1.5 0 2.5.7 2.7 1.8h2.2Z"
-                  fill="#FFFFFF"
-                />
-              </svg>
-              <span className="font-heading text-2xl font-bold tracking-tight">
-                {siteConfig.brandName}
-              </span>
-            </a>
-
-            <nav aria-label="Footer links" className="flex flex-wrap items-center gap-6 text-[15px]">
-              <a
-                href="#services"
-                className="text-white/90 underline-offset-4 transition-colors duration-150 hover:text-white hover:underline"
-              >
-                Services
-              </a>
-              <a
-                href="#privacy"
-                className="text-white/90 underline-offset-4 transition-colors duration-150 hover:text-white hover:underline"
-              >
-                Privacy
-              </a>
-              <a
-                href="#terms"
-                className="text-white/90 underline-offset-4 transition-colors duration-150 hover:text-white hover:underline"
-              >
-                Terms
-              </a>
-            </nav>
-
-            <p className="text-sm text-white/75">
-              &copy; {currentYear} {siteConfig.businessName}
-            </p>
-          </div>
-
-          <p className="mt-6 max-w-[70ch] rounded-[8px] border border-white/15 bg-white/[0.04] px-4 py-3 text-sm leading-relaxed text-white/90">
-            Scholvix is an independent consultancy and is not affiliated with any embassy or
-            government.
-          </p>
-
-          <div className="mt-6 grid grid-cols-1 gap-6 text-xs leading-relaxed text-white/70 md:grid-cols-2">
-            <div id="privacy" className="scroll-mt-24">
-              <p className="font-semibold text-white">Privacy</p>
-              <p className="mt-1 max-w-[62ch]">
-                Information you share via the form or WhatsApp is used only to respond to your
-                consultation request. We never sell student data or request card numbers, CVV
-                codes, or embassy passwords.
-              </p>
-            </div>
-
-            <div id="terms" className="scroll-mt-24">
-              <p className="font-semibold text-white">Terms</p>
-              <p className="mt-1 max-w-[62ch]">
-                {siteConfig.businessName} provides independent advising and visa scheduling
-                guidance. We do not guarantee admissions, scholarships, visas, or appointment
-                dates.
-              </p>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer />
 
       {/* 10. Floating WhatsApp Button — Round 56px icon-only on all screens, 16px offset */}
       <a

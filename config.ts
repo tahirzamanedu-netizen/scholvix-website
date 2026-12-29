@@ -23,9 +23,18 @@ export const siteConfig = {
   whatsappNumber: '923139251052',
   /** Human-readable phone display shown in the contact section */
   phoneDisplay: '0313 9251052',
-  /** Default message pre-filled when a visitor clicks a WhatsApp button */
+  /** Default message pre-filled when a visitor clicks a general WhatsApp button */
   whatsappDefaultMessage:
     'Assalam-o-Alaikum Scholvix Consultancy, I would like a free consultation regarding study abroad / visa services.',
+  /** Service-specific pre-filled WhatsApp messages for the three service cards */
+  whatsappServiceMessages: {
+    'student-visa-support':
+      'Assalam-o-Alaikum Scholvix, I need help with a student visa for [country].',
+    'visit-visa-support':
+      'Assalam-o-Alaikum Scholvix, I need help with a visit visa for [country].',
+    'visa-appointment-booking':
+      'Assalam-o-Alaikum Scholvix, I need a visa appointment for [country] at [consulate city].',
+  },
 
   /** Contact email address */
   email: 'info@scholvix.com',
@@ -35,6 +44,17 @@ export const siteConfig = {
   addressLine: 'Islamabad, Pakistan',
   countryCode: 'PK',
   officeHours: 'Monday – Saturday, 10:00 AM – 7:00 PM PKT',
+
+  /**
+   * Social profile URLs shown in the footer.
+   * Leave any URL empty ("") to hide that icon automatically.
+   */
+  socialLinks: {
+    facebook: '',
+    instagram: '',
+    tiktok: '',
+    youtube: '',
+  },
 
   /**
    * Web3Forms endpoint and public client-side form access key.

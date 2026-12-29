@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0B1F3A" />
+    <title>Page Not Found | Scholvix Consultancy</title>
+    <meta name="robots" content="noindex, follow" />
+    <style>
+      :root {
+        --navy: #0B1F3A;
+        --passport-blue: #1F4E8C;
+        --mist: #EEF3F9;
+        --white: #FFFFFF;
+        --stamp-orange: #D6452B;
+        --whatsapp-green: #128C4A;
+        --whatsapp-green-hover: #0F753D;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        color: var(--navy);
+        background-color: var(--white);
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--passport-blue);
+        outline-offset: 2px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      header {
+        border-bottom: 1px solid rgba(11, 31, 58, 0.12);
+        background: var(--white);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 76px;
+        gap: 16px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--navy);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .btn-green {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 10px 20px;
+        border-radius: 8px;
+        background: var(--whatsapp-green);
+        color: var(--white);
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .btn-green:hover {
+        background: var(--whatsapp-green-hover);
+      }
+
+      main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        padding: 56px 0;
+        background: var(--mist);
+      }
+
+      .card {
+        max-width: 680px;
+        background: var(--white);
+        border: 1px solid rgba(11, 31, 58, 0.14);
+        border-radius: 12px;
+        padding: 36px 32px;
+        box-shadow: 0 14px 36px -18px rgba(11, 31, 58, 0.18);
+      }
+
+      .stamp {
+        display: inline-block;
+        padding: 5px 12px;
+        border: 2px solid var(--stamp-orange);
+        border-radius: 6px;
+        color: var(--stamp-orange);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+      }
+
+      h1 {
+        margin: 18px 0 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(32px, 5vw, 44px);
+        line-height: 1.14;
+        letter-spacing: -0.02em;
+        color: var(--navy);
+      }
+
+      p.lead {
+        margin: 14px 0 0;
+        max-width: 58ch;
+        color: rgba(11, 31, 58, 0.78);
+      }
+
+      .actions {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .btn-navy {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 12px 24px;
+        border-radius: 8px;
+        background: var(--navy);
+        color: var(--white);
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .btn-navy:hover {
+        background: var(--passport-blue);
+      }
+
+      .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 12px 22px;
+        border-radius: 8px;
+        border: 2px solid var(--passport-blue);
+        color: var(--passport-blue);
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .btn-outline:hover {
+        background: var(--passport-blue);
+        color: var(--white);
+      }
+
+      footer {
+        background-color: var(--navy);
+        background-image: radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+        background-size: 22px 22px;
+        color: var(--white);
+        padding: 36px 0;
+      }
+
+      .footer-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        padding-bottom: 20px;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 20px;
+        font-size: 15px;
+      }
+
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.9);
+        text-decoration: none;
+      }
+
+      .footer-links a:hover {
+        text-decoration: underline;
+      }
+
+      .disclaimer {
+        margin: 18px 0 0;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.85);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container header-inner">
+        <a href="/" class="brand">
+          <svg viewBox="0 0 32 32" width="30" height="30" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="7" fill="#0B1F3A" />
+            <rect x="4" y="4" width="24" height="24" rx="4" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1" />
+            <path d="M20.6 11.7c0-2.4-2-3.8-5-3.8-3 0-5.1 1.6-5.1 4.1 0 2.2 1.4 3.4 4.4 4.1l2 .4c1.7.3 2.3.9 2.3 1.9 0 1.2-1.2 2-3 2-1.9 0-3.2-.8-3.5-2.3H9.8c.4 3 2.7 4.8 6.4 4.8 3.6 0 6-1.8 6-4.7 0-2.3-1.4-3.7-4.5-4.3l-2-.4c-1.6-.3-2.3-.8-2.3-1.8 0-1 .9-1.8 2.3-1.8 1.5 0 2.5.7 2.7 1.8h2.2Z" fill="#FFFFFF" />
+          </svg>
+          <span>Scholvix</span>
+        </a>
+        <a
+          href="https://wa.me/923139251052?text=Assalam-o-Alaikum%20Scholvix%20Consultancy%2C%20I%20would%20like%20a%20free%20consultation%20regarding%20study%20abroad%20%2F%20visa%20services."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-green"
+        >
+          WhatsApp us
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <div class="card">
+          <span class="stamp">404 &middot; PAGE NOT FOUND</span>
+          <h1>We could not find that page.</h1>
+          <p class="lead">
+            The link you followed may have moved or been mistyped. Return to the Scholvix home page
+            to explore student visa support, visit visa support, and visa appointment booking.
+          </p>
+          <div class="actions">
+            <a href="/" class="btn-navy">&larr; Back to home</a>
+            <a href="/#contact" class="btn-outline">Book a free consultation</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-top">
+          <span style="font-family: Georgia, serif; font-weight: 700; font-size: 20px;">Scholvix</span>
+          <nav class="footer-links" aria-label="Footer links">
+            <a href="/#services">Services</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/terms/">Terms</a>
+          </nav>
+          <span style="font-size: 14px; color: rgba(255,255,255,0.75);">&copy; 2026 Scholvix Consultancy</span>
+        </div>
+        <p class="disclaimer">
+          Scholvix is an independent consultancy and is not affiliated with any embassy or government.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

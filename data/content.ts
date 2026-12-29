@@ -246,18 +246,50 @@ export const mainServices: MainServiceItem[] = [
   },
 ];
 
+export interface TrustPoint {
+  id: string;
+  text: string;
+  icon: 'quote' | 'receipt' | 'shield' | 'languages';
+}
+
+export const trustSection = {
+  heading: 'Why clients trust Scholvix',
+  items: [
+    {
+      id: 'written-quote',
+      text: 'Written quote before you pay',
+      icon: 'quote',
+    },
+    {
+      id: 'payment-receipt',
+      text: 'Receipt for every payment',
+      icon: 'receipt',
+    },
+    {
+      id: 'privacy-safety',
+      text: 'We never ask for your embassy portal password or card details',
+      icon: 'shield',
+    },
+    {
+      id: 'multilingual-support',
+      text: 'English, Urdu and Pashto support',
+      icon: 'languages',
+    },
+  ] as readonly TrustPoint[],
+} as const;
+
 export const aboutAdvisor = {
   heading: 'Personal, transparent guidance from start to finish',
   lineOne:
     'At Scholvix Consultancy, you speak directly with an advisor who reviews your documents, explains each requirement in plain English, and keeps every checklist organized.',
   lineTwo:
     'Based in Islamabad, Pakistan, we work online with students and visitors booking appointments or preparing applications worldwide.',
-  photoPath: '/images/advisor-placeholder.webp',
-  photoAlt: 'Study-abroad advisor seated at a tidy desk with folders',
+  /** Replace /public/images/advisor.webp or change this path to update the About image */
+  photoPath: '/images/advisor.webp',
+  photoAlt: 'Consultation workspace with study-abroad documents and folders',
   photoWidth: 220,
   photoHeight: 220,
-  photoSource:
-    'Generated WebP placeholder at /public/images/advisor-placeholder.webp — replace with your own advisor portrait anytime.',
+  photoSource: '/public/images/advisor.webp',
 } as const;
 
 export const alsoIncludedServices: SecondaryServiceItem[] = [

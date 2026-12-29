@@ -76,7 +76,13 @@ const localBusinessSchema = {
     addressLocality: siteConfig.city,
     addressCountry: siteConfig.countryCode,
   },
-  areaServed: ['Pakistan', 'United Arab Emirates', 'United Kingdom', 'Saudi Arabia', 'Worldwide'],
+  areaServed: [
+    'Pakistan',
+    'United Arab Emirates',
+    'United Kingdom',
+    'Saudi Arabia',
+  ],
+  openingHours: 'Mo-Sa 10:00-19:00',
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Student Visa Support, Visit Visa Support & Visa Appointment Booking',

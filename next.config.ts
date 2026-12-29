@@ -23,7 +23,13 @@ export default function nextConfig(phase: string): NextConfig {
         },
       ],
     },
-    output: 'standalone',
+    trailingSlash: true,
+    ...(isBuild
+      ? {
+          output: 'export' as const,
+          distDir: 'dist',
+        }
+      : {}),
     webpack: (config, { dev }) => {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.

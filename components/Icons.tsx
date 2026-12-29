@@ -168,3 +168,84 @@ export function ShieldCheckIcon(props: IconProps) {
     </svg>
   );
 }
+
+export function TrustIcon({
+  name,
+  className = 'h-5 w-5',
+}: {
+  name: 'quote' | 'receipt' | 'shield' | 'languages';
+  className?: string;
+}) {
+  switch (name) {
+    case 'quote':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <path d="M14 2.5H6.5A2 2 0 0 0 4.5 4.5v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8L14 2.5Z" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+          <path d="M14 2.5V8h5.5M8.5 13h7M8.5 16.5h4.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+        </svg>
+      );
+    case 'receipt':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <path d="M5 3.5h14v17l-2.3-1.5-2.3 1.5-2.4-1.5-2.4 1.5-2.3-1.5L5 20.5v-17Z" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+          <path d="m9 11.5 2 2 4-4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case 'shield':
+      return <ShieldCheckIcon className={className} />;
+    case 'languages':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.75" />
+          <ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M3.5 9.5h17M3.5 14.5h17" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
+      );
+  }
+}
+
+export type SocialPlatform = 'facebook' | 'instagram' | 'tiktok' | 'youtube';
+
+export function SocialIcon({
+  platform,
+  className = 'h-5 w-5',
+}: {
+  platform: SocialPlatform;
+  className?: string;
+}) {
+  switch (platform) {
+    case 'facebook':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <path
+            d="M14 8h2.5V4.5H14c-2.5 0-4 1.5-4 4v2H7.5V14H10v6.5h3.5V14H16l.5-3.5h-3v-1.7c0-.5.2-.8.5-.8Z"
+            fill="currentColor"
+          />
+        </svg>
+      );
+    case 'instagram':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" stroke="currentColor" strokeWidth="1.8" />
+          <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.8" />
+          <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" />
+        </svg>
+      );
+    case 'tiktok':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <path
+            d="M14.5 4v9.6a3.6 3.6 0 1 1-2.6-3.45v2.35a1.5 1.5 0 1 0 1 1.4V4h2.1c.35 1.9 1.75 3.3 3.5 3.65V9.8a5.8 5.8 0 0 1-4-1.55Z"
+            fill="currentColor"
+          />
+        </svg>
+      );
+    case 'youtube':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <rect x="2.5" y="5.5" width="19" height="13" rx="3.5" stroke="currentColor" strokeWidth="1.8" />
+          <path d="M10 9.2 15.5 12 10 14.8V9.2Z" fill="currentColor" />
+        </svg>
+      );
+  }
+}

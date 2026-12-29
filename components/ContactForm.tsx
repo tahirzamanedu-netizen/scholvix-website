@@ -42,6 +42,7 @@ export default function ContactForm() {
   const [values, setValues] = useState<FormValues>(initialValues);
   const [status, setStatus] = useState<FormStatus>('idle');
   const [feedbackMessage, setFeedbackMessage] = useState<string>('');
+  const [lastWhatsAppUrl, setLastWhatsAppUrl] = useState<string>(() => getWhatsAppUrl());
 
   const isVisaAppointment = values.service === 'Visa appointment';
 
@@ -141,9 +142,10 @@ export default function ContactForm() {
       const data: { success?: boolean; message?: string } = await response.json();
 
       if (response.ok && data.success) {
+        setLastWhatsAppUrl(buildPrefilledWhatsAppUrl());
         setStatus('success');
         setFeedbackMessage(
-          'Thank you. Your consultation request has been received. Our advisor will reach out on WhatsApp or phone during office hours.'
+          'Thank you. We will reply on WhatsApp within working hours.'
         );
         setValues(initialValues);
       } else {
@@ -191,7 +193,7 @@ export default function ContactForm() {
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3">
                   <a
-                    href={getWhatsAppUrl()}
+                    href={lastWhatsAppUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[8px] bg-[var(--color-whatsapp-green)] px-5 py-2.5 text-[15px] font-semibold text-white transition-colors duration-150 hover:bg-[var(--color-whatsapp-green-hover)]"
