@@ -1,8 +1,0 @@
-name = "scholvix-website"
-compatibility_date = "2026-12-29"
-compatibility_flags = ["nodejs_compat"]
-main = ".open-next/worker.js"
-
-[assets]
-directory = ".open-next/assets"
-binding = "ASSETS"
