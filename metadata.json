@@ -1,0 +1,6 @@
+{
+  "name": "Scholvix Consultancy",
+  "description": "Study-abroad admissions, scholarship support, writing guidance, and visa appointment assistance for students in Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

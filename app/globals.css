@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+:root {
+  --color-navy: #0B1F3A;
+  --color-passport-blue: #1F4E8C;
+  --color-mist: #EEF3F9;
+  --color-white: #FFFFFF;
+  --color-stamp-orange: #D6452B;
+  --color-whatsapp-green: #128C4A;
+  --color-whatsapp-green-hover: #0F753D;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--color-navy);
+    background-color: var(--color-white);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--color-navy);
+    background-color: var(--color-white);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-heading {
+    font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+    text-align: left;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: 34px;
+    line-height: 1.14;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 28px;
+    line-height: 1.18;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  @media (min-width: 1024px) {
+    h1 {
+      font-size: 52px;
+      line-height: 1.09;
+    }
+
+    h2 {
+      font-size: 40px;
+      line-height: 1.14;
+    }
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--color-passport-blue);
+    outline-offset: 2px;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::marker {
+    content: "";
+  }
+}
+
+/* Subtle passport security-paper dot texture for the navy hero surface */
+.passport-surface {
+  background-color: var(--color-navy);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark-surface a:focus-visible,
+.dark-surface button:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
