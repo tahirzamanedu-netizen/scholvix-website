@@ -13,7 +13,7 @@ export default function nextConfig(phase: string): NextConfig {
       ignoreBuildErrors: false,
     },
     images: {
-      unoptimized: isBuild,
+      unoptimized: true,
       remotePatterns: [
         {
           protocol: 'https',
@@ -23,12 +23,7 @@ export default function nextConfig(phase: string): NextConfig {
         },
       ],
     },
-    ...(isBuild
-      ? {
-          output: 'export',
-          distDir: 'dist',
-        }
-      : {}),
+    output: 'standalone',
     webpack: (config, { dev }) => {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
